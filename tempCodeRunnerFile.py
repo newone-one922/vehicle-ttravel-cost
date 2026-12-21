@@ -1,45 +1,22 @@
-#PART B -15 Shape area and perimeter using polymorphism
 import math
-
-class shape:
-    def area(self):
-        pass
-    def perimeter(self):
-        pass
-
-class rectangle(shape):
-    def __init__(self,length,width):
-        self.length=length
-        self.width=width
-    def area(self):
-        return self.length*self.width
-    def perimeter(self):
-        return 2*(self.length+self.width)
-
-class circle(shape):
-    def __init__(self,radius):
-        self.radius=radius
-    def area(self):
-        return math.pi*self.radius**2
-    def perimeter(self):
-        return 2*math.pi*self.radius
-    
-class triangle(shape):
-    def __init__(self,side1,side2,side3):
-        self.side1=side1
-        self.side2=side2
-        self.side3=side3
-    def area(self):
-        s=(self.side1+self.side2+self.side3)/2
-        return math.sqrt(s*(s-self.side1)*(s-self.side2)*(s-self.side3))
-    def perimeter(self):
-        return self.side1+self.side2+self.side3
-
-shapes =[]
-shapes.append(rectangle(float(input("Enter length of rectangle: ")), float(input("Enter width of rectangle: "))))
-shapes.append(circle(float(input("Enter radius of circle: "))))
-shapes.append(triangle(float(input("Enter side 1 of triangle: ")), float(input("Enter side 2 of triangle: ")), float(input("Enter side 3 of triangle: "))))
-
-for shape in shapes:
-    print(f"Area: {shape.area()}")
-    print(f"Perimeter: {shape.perimeter()}")
+class Circle:
+    def __init__(self, r): self.r = r
+    def area(self): return math.pi * self.r ** 2
+    def perimeter(self): return 2 * math.pi * self.r
+class Rectangle:
+    def __init__(self, l, b): self.l, self.b = l, b
+    def area(self): return self.l * self.b
+    def perimeter(self): return 2 * (self.l + self.b)
+class Square:
+    def __init__(self, side): self.side = side
+    def area(self): return self.side ** 2
+    def perimeter(self): return 4 * self.side
+def display_shape(shape):
+    print("Area:", round(shape.area(), 2))
+    print("Perimeter:", round(shape.perimeter(), 2))
+circle = Circle(float(input("Circle radius: ")))
+rectangle = Rectangle(float(input("Rectangle length: ")),
+                      float(input("Rectangle breadth: ")))
+square = Square(float(input("Square side: ")))
+for shape in [circle, rectangle, square]:
+    display_shape(shape)
